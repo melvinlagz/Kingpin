@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Melvin Langat — Portfolio</title>
+
+  <meta name="description" content="Melvin Langat — Front-end & Back-end developer. Classic dark techy single-page portfolio." />
+
+  <style>
+    /* ========== Variables ========== */
+    :root{
+      --bg-1: #020204;        /* near black */
+      --bg-2: #001028;        /* deep navy */
+      --accent: #38bdf8;      /* neon cyan */
+      --accent-2: #7c3aed;    /* purple */
+      --glass: rgba(255,255,255,0.04);
+      --glass-strong: rgba(255,255,255,0.06);
+      --muted: #9aa6b2;
+      --card-border: rgba(56,189,248,0.12);
+      --max-width: 1100px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.7);
+      --glass-blur: 10px;
+    }
+
+    /* ========== Reset & Base ========== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#e6eef6;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(56,189,248,0.06), transparent 8%),
+                  linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 45%, #000814 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    a{color:var(--accent); text-decoration:none}
+    a:hover{opacity:.92}
+
+    .container{max-width:var(--max-width); margin:0 auto; padding:0 20px}
+
+    /* ========== NAVBAR ========== */
+    nav.topbar{
+      position:fixed; left:0; right:0; top:0;
+      display:flex; align-items:center; justify-content:center;
+      padding:14px 0;
+      backdrop-filter: blur(6px) saturate(120%);
+      z-index:999;
+      transition: transform .35s ease, opacity .35s ease;
+      pointer-events:auto;
+    }
+    .nav-inner{width:100%; max-width:var(--max-width); display:flex; align-items:center; gap:18px; padding:0 20px;}
+    .brand{font-weight:700; letter-spacing:.2px; color:var(--accent); font-size:1.05rem}
+    .nav-links{margin-left:auto; display:flex; gap:12px; align-items:center}
+    .nav-links a{
+      padding:8px 12px; border-radius:8px; color:rgba(230,238,246,.85); font-weight:500; font-size:.95rem;
+      transition: background .18s, color .18s, transform .12s;
+    }
+    .nav-links a:hover{background:rgba(255,255,255,0.02); transform:translateY(-2px)}
+    .cta{
+      padding:8px 14px; border-radius:10px; background:linear-gradient(90deg, rgba(56,189,248,0.12), rgba(124,58,237,0.08));
+      border:1px solid rgba(56,189,248,0.12); color:white; font-weight:600;
+    }
+
+    /* Mobile nav button */
+    .burger{display:none; background:transparent; border:1px solid rgba(255,255,255,0.04); padding:8px; border-radius:10px}
+    .burger span{display:block; width:20px; height:2px; background:currentColor; margin:4px 0; border-radius:2px}
+
+    /* ========== HERO ========== */
+    header.hero{
+      min-height:92vh; display:flex; align-items:center; justify-content:center; padding-top:80px;
+      position:relative;
+    }
+    .hero-inner{display:grid; gap:24px; align-items:center; grid-template-columns:1fr; text-align:center}
+    .eyebrow{color:var(--muted); font-size:.9rem}
+    h1.title{font-size:2.2rem; margin:0; color:transparent; background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; font-weight:800}
+    p.lead{margin:0; color:rgba(230,238,246,.86); font-size:1.05rem}
+
+    .hero-ctas{display:flex; gap:12px; justify-content:center; margin-top:12px}
+    .btn{
+      padding:10px 16px; border-radius:12px; border:1px solid rgba(255,255,255,0.04); font-weight:600; cursor:pointer;
+      background:transparent; color:var(--accent); transition:transform .12s, box-shadow .12s;
+    }
+    .btn.secondary{background:linear-gradient(90deg, rgba(56,189,248,0.08), rgba(124,58,237,0.06)); color:white}
+    .btn:hover{transform:translateY(-3px); box-shadow:0 8px 30px rgba(56,189,248,0.06)}
+
+    /* subtle animated code-like underline */
+    .code-line{height:2px; width:72px; margin:14px auto 0; background:linear-gradient(90deg,var(--accent),transparent); border-radius:4px; opacity:.9}
+
+    /* ========== GLASS CARD ========== */
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid var(--card-border);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+    }
+
+    /* ========== SECTIONS ========== */
+    section{padding:60px 0}
+    .section-title{display:flex; align-items:baseline; gap:12px; margin-bottom:18px}
+    .section-title h2{margin:0; font-size:1.25rem; color:var(--accent)}
+    .section-sub{color:var(--muted); font-size:.95rem}
+
+    /* ABOUT / SKILLS LAYOUT */
+    .about-grid{display:grid; gap:18px; grid-template-columns: 1fr; align-items:start}
+    .about-text{font-size:1rem; color:rgba(230,238,246,.92)}
+
+    .skills-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+    .skill-pill{
+      padding:8px 12px; border-radius:999px; font-weight:600; font-size:.88rem;
+      background:linear-gradient(180deg, rgba(56,189,248,0.06), rgba(124,58,237,0.03));
+      border:1px solid rgba(56,189,248,0.08); color:var(--accent);
+    }
+
+    /* ========== PROJECTS GRID ========== */
+    .projects-grid{display:grid; gap:16px; grid-template-columns:1fr; margin-top:14px}
+    .project-card{
+      display:flex; flex-direction:column; gap:12px; min-height:160px;
+      border-radius:12px; padding:16px; transition:transform .18s, box-shadow .18s;
+      border:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(2,6,23,0.18));
+    }
+    .project-card:hover{transform:translateY(-8px); box-shadow:0 20px 50px rgba(2,6,23,0.7)}
+    .project-meta{display:flex; gap:10px; align-items:center; color:var(--muted); font-size:.95rem}
+    .tags{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+    .tag{font-size:.78rem; padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.02); color:var(--muted); border:1px solid rgba(255,255,255,0.02)}
+
+    /* ========== CONTACT ========== */
+    .contact-grid{display:grid; gap:18px; grid-template-columns:1fr; align-items:start}
+    .contact-list{list-style:none; padding:0; margin:0; color:var(--muted)}
+    .contact-list li{margin-bottom:10px}
+
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.04);
+      background:rgba(0,0,0,0.36); color:inherit; outline:none; resize:vertical;
+    }
+    .form-btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(56,189,248,0.12); background:linear-gradient(90deg, rgba(56,189,248,0.08), rgba(124,58,237,0.06)); color:white; font-weight:700}
+
+    /* ========== FOOTER ========== */
+    footer.sitefoot{padding:28px 0; text-align:center; color:var(--muted); border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* ========== REVEAL ANIMATIONS ========== */
+    .reveal{
+      opacity:0; transform:translateY(18px) scale(.995); transition: opacity .7s cubic-bezier(.2,.9,.2,1), transform .7s cubic-bezier(.2,.9,.2,1);
+    }
+    .reveal.in-view{opacity:1; transform:none}
+
+    /* ========== RESPONSIVE ========== */
+    @media(min-width:880px){
+      .about-grid{grid-template-columns: 1fr 420px}
+      .projects-grid{grid-template-columns: repeat(2, 1fr)}
+      .contact-grid{grid-template-columns: 1fr 420px}
+      .hero-inner{grid-template-columns:1fr 420px; text-align:left; align-items:center}
+      .nav-links{display:flex}
+      .burger{display:none}
+    }
+    @media(max-width:879px){
+      .nav-links{display:none}
+      .burger{display:block; margin-left:auto}
+      .hero-inner{padding:6px 0}
+      h1.title{font-size:1.6rem}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="topbar" id="topbar" aria-label="Primary navigation">
+    <div class="nav-inner container">
+      <div class="brand">Melvin Langat</div>
+
+      <button class="burger" id="burger" aria-label="Toggle menu" title="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks" role="menubar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="cta">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow reveal">Front-end & Back-end Developer</div>
+        <h1 class="title reveal">Hi — I’m Melvin Langat</h1>
+        <p class="lead reveal">I build polished, responsive web experiences that blend sleek UI with reliable back-end logic. I enjoy clean code, fast load times, and interfaces that feel thoughtful.</p>
+
+        <div class="hero-ctas reveal" style="margin-top:18px">
+          <button class="btn" onclick="document.querySelector('#projects').scrollIntoView({behavior:'smooth'})">See projects</button>
+          <button class="btn secondary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+        </div>
+
+        <div class="code-line reveal"></div>
+      </div>
+
+      <!-- quick profile card -->
+      <div class="glass reveal" style="align-self:center;">
+        <div style="display:flex; gap:12px; align-items:center">
+          <div style="width:68px; height:68px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex; align-items:center; justify-content:center; font-weight:800; color:#02121a">ML</div>
+          <div>
+            <div style="font-weight:700">Melvin Langat</div>
+            <div style="color:var(--muted); font-size:.92rem">Full-stack-minded — Front-end & Back-end</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; font-size:.92rem; color:var(--muted)">
+          <div>📍 Kenya</div>
+          <div style="margin-top:6px">LinkedIn: <a href="https://www.linkedin.com/in/melvin-langat-499a1a336" target="_blank" rel="noopener">melvin-langat-499a1a336</a></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="aboutTitle">About</h2>
+        <div class="section-sub">The good, the code, and the occasional coffee-fueled debugging</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass about-text reveal">
+          <p><strong>Hey — I’m Melvin.</strong> I craft user-focused front-end interfaces and pair them with solid back-end logic so products actually work for people. I care about performance, accessibility, and clean architecture that scales.</p>
+          <p>My approach: start with a clear UI, make the interactions smooth, and build back-end flows that are maintainable. I enjoy turning ideas into features that people actually use.</p>
+          <p style="margin:0; color:var(--muted)"><em>Outside coding: I tinker with side projects, learn new frameworks, and design small tools that solve annoying problems.</em></p>
+        </div>
+
+        <div class="glass reveal" style="padding-top:20px">
+          <h3 style="margin:0 0 8px; color:var(--accent)">Skills</h3>
+
+          <div style="display:grid; gap:10px">
+            <div>
+              <strong>Front-End</strong>
+              <div class="skills-list">
+                <span class="skill-pill">HTML5</span>
+                <span class="skill-pill">CSS3</span>
+                <span class="skill-pill">JavaScript (ES6+)</span>
+                <span class="skill-pill">React.js</span>
+                <span class="skill-pill">Responsive Design</span>
+              </div>
+            </div>
+
+            <div>
+              <strong>Back-End</strong>
+              <div class="skills-list">
+                <span class="skill-pill">PHP</span>
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">Node.js (basics)</span>
+                <span class="skill-pill">RESTful APIs</span>
+              </div>
+            </div>
+
+            <div>
+              <strong>Tools & Others</strong>
+              <div class="skills-list">
+                <span class="skill-pill">Git & GitHub</span>
+                <span class="skill-pill">VS Code</span>
+                <span class="skill-pill">Cross-browser Testing</span>
+                <span class="skill-pill">UI/UX Fundamentals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projectsTitle">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="projectsTitle">Projects</h2>
+        <div class="section-sub">Selected projects (HTML/CSS/JS versions showcased)</div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card reveal" aria-labelledby="p1">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:46px; height:46px; border-radius:8px; background:linear-gradient(135deg,var(--accent),rgba(124,58,237,0.6)); display:flex; align-items:center; justify-content:center; font-weight:800;">OB</div>
+            <div>
+              <h3 id="p1" style="margin:0 0 6px">Online Bookstore</h3>
+              <div class="project-meta"><div>PHP / MySQL (concept)</div></div>
+            </div>
+          </div>
+          <p style="color:var(--muted); margin:8px 0 0; flex:1">
+            A bookstore web app prototype — browse books, cart UI, and order flow. Converted to a static demo (HTML/CSS/JS) for portfolio showcase; backend logic described in README.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <a class="btn" href="#" onclick="alert('Open local project folder or link — replace # with project URL')">View</a>
+            <a class="btn secondary" href="#" onclick="alert('Source link placeholder — connect to your repo or local file')">Source</a>
+            <div style="margin-left:auto; color:var(--muted);" class="tags">
+              <span class="tag">e-commerce</span>
+              <span class="tag">forms</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal" aria-labelledby="p2">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:46px; height:46px; border-radius:8px; background:linear-gradient(135deg,var(--accent-2),var(--accent)); display:flex; align-items:center; justify-content:center; font-weight:800;">AT</div>
+            <div><h3 id="p2" style="margin:0 0 6px">Auto Track Rentals</h3><div class="project-meta">Java-based system (UI & demo)</div></div>
+          </div>
+          <p style="color:var(--muted); margin:8px 0 0; flex:1">
+            Vehicle rental system (admin/customer roles). For the portfolio I included an HTML/CSS/JS UI mock demonstrating booking flows and dashboards.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <a class="btn" href="#" onclick="alert('Open demo')">View Demo</a>
+            <a class="btn secondary" href="#" onclick="alert('Open code')">Source</a>
+            <div style="margin-left:auto; color:var(--muted);" class="tags">
+              <span class="tag">booking</span><span class="tag">dashboard</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal" aria-labelledby="p3">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:46px; height:46px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex; align-items:center; justify-content:center; font-weight:800;">LG</div>
+            <div><h3 id="p3" style="margin:0 0 6px">Login Form</h3><div class="project-meta">Secure auth UI (PHP concept)</div></div>
+          </div>
+          <p style="color:var(--muted); margin:8px 0 0; flex:1">
+            Clean, accessible login & registration form with client-side validation. In the portfolio it's presented as a static demo (HTML/CSS/JS) ready to attach to backend.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <a class="btn" href="#" onclick="alert('Open login demo')">Try</a>
+            <a class="btn secondary" href="#" onclick="alert('View source')">Source</a>
+            <div style="margin-left:auto; color:var(--muted);" class="tags">
+              <span class="tag">auth</span><span class="tag">forms</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card reveal" aria-labelledby="p4">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:46px; height:46px; border-radius:8px; background:linear-gradient(135deg,var(--accent-2),var(--accent)); display:flex; align-items:center; justify-content:center; font-weight:800;">NH</div>
+            <div><h3 id="p4" style="margin:0 0 6px">Namib Hardware System</h3><div class="project-meta">Inventory & customer management</div></div>
+          </div>
+          <p style="color:var(--muted); margin:8px 0 0; flex:1">
+            Inventory & customer management UI adapted to a static front-end demo — includes tables, search/filter UI, and responsive forms.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <a class="btn" href="#" onclick="alert('Open demo')">View</a>
+            <a class="btn secondary" href="#" onclick="alert('Source')">Source</a>
+            <div style="margin-left:auto; color:var(--muted);" class="tags">
+              <span class="tag">inventory</span><span class="tag">management</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card reveal" aria-labelledby="p5">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:46px; height:46px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex; align-items:center; justify-content:center; font-weight:800;">LF</div>
+            <div><h3 id="p5" style="margin:0 0 6px">Lags Form</h3><div class="project-meta">Front-end form / creative UI</div></div>
+          </div>
+          <p style="color:var(--muted); margin:8px 0 0; flex:1">
+            A compact, creative form built with clean markup and JS enhancements (validations & UX microinteractions).
+          </p>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <a class="btn" href="#" onclick="alert('Open demo')">Open</a>
+            <a class="btn secondary" href="#" onclick="alert('View source')">Source</a>
+            <div style="margin-left:auto; color:var(--muted);" class="tags">
+              <span class="tag">ui</span><span class="tag">forms</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card reveal" aria-labelledby="p6">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:46px; height:46px; border-radius:8px; background:linear-gradient(135deg,var(--accent-2),var(--accent)); display:flex; align-items:center; justify-content:center; font-weight:800;">KD</div>
+            <div><h3 id="p6" style="margin:0 0 6px">Kingpin Dashboard</h3><div class="project-meta">UI-focused monitoring dashboard</div></div>
+          </div>
+          <p style="color:var(--muted); margin:8px 0 0; flex:1">
+            Dashboard mock with charts and system monitoring visuals (static front-end version included for portfolio).
+          </p>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <a class="btn" href="#" onclick="alert('Open dashboard demo')">View</a>
+            <a class="btn secondary" href="#" onclick="alert('Source')">Source</a>
+            <div style="margin-left:auto; color:var(--muted);" class="tags">
+              <span class="tag">dashboard</span><span class="tag">ui</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:18px; color:var(--muted); font-size:.95rem" class="reveal">
+        Want these cards to link to local project folders or to GitHub repos? I can convert each 'Source' button to a direct file-link or repository link for you.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="contactTitle">Contact</h2>
+        <div class="section-sub">Let's make something useful — or just say hi.</div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="glass reveal">
+          <h3 style="margin-top:0; color:var(--accent)">Get in touch</h3>
+          <ul class="contact-list">
+            <li><strong>Email:</strong> <a href="mailto:melvinlangat1@gmail.com">melvinlangat1@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+254748359237">+254 748 359 237</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/melvin-langat-499a1a336" target="_blank" rel="noopener">linkedin.com/in/melvin-langat-499a1a336</a></li>
+          </ul>
+        </div>
+
+        <div class="glass reveal">
+          <h3 style="margin-top:0; color:var(--accent)">Send a quick message</h3>
+          <form id="contactForm" onsubmit="handleForm(event)" novalidate>
+            <div style="margin-bottom:10px">
+              <label class="sr-only">Name <input name="name" placeholder="Your name" required></label>
+            </div>
+            <div style="margin-bottom:10px">
+              <label class="sr-only">Email <input type="email" name="email" placeholder="Your email" required></label>
+            </div>
+            <div style="margin-bottom:10px">
+              <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center">
+              <button class="form-btn" type="submit">Send message</button>
+              <div style="color:var(--muted); font-size:.9rem">Or email me directly — <a href="mailto:melvinlangat1@gmail.com">melvinlangat1@gmail.com</a></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="sitefoot">
+    <div class="container">
+      © <span id="yr"></span> Melvin Langat • Built with HTML, CSS & JS
+    </div>
+  </footer>
+
+  <!-- ========== Scripts ========== -->
+  <script>
+    // Set year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Navbar show/hide on scroll (fade out when scrolling down)
+    (function(){
+      const topbar = document.getElementById('topbar');
+      let lastY = window.pageYOffset || document.documentElement.scrollTop;
+      const threshold = 50;
+      window.addEventListener('scroll', () => {
+        const y = window.pageYOffset || document.documentElement.scrollTop;
+        if(Math.abs(y - lastY) < 10) return; // small noise
+        if(y > lastY && y > threshold) {
+          // scrolling down
+          topbar.style.transform = 'translateY(-90px)';
+          topbar.style.opacity = '0';
+        } else {
+          // scrolling up
+          topbar.style.transform = '';
+          topbar.style.opacity = '1';
+        }
+        lastY = y;
+      }, {passive:true});
+    })();
+
+    // Simple mobile menu
+    (function(){
+      const burger = document.getElementById('burger');
+      const navLinks = document.getElementById('navLinks');
+      burger.addEventListener('click', () => {
+        if(navLinks.style.display === 'flex') navLinks.style.display = '';
+        else navLinks.style.display = 'flex';
+      });
+    })();
+
+    // Reveal on scroll using IntersectionObserver
+    (function(){
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if(e.isIntersecting){
+            e.target.classList.add('in-view');
+            obs.unobserve(e.target);
+          }
+        });
+      }, {threshold: 0.12});
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    })();
+
+    // Basic form handler (client-side only)
+    function handleForm(e){
+      e.preventDefault();
+      const f = e.target;
+      const name = f.name.value.trim();
+      const email = f.email.value.trim();
+      const message = f.message.value.trim();
+      if(!name || !email || !message){ alert('Please complete all fields.'); return; }
+      // Simulated send — replace with fetch() to your endpoint or a service like Formspree
+      alert('Thanks, ' + (name||'there') + '! Message simulated — replace client-side alert with your backend or a form service.');
+      f.reset();
+    }
+
+    // Smooth link behavior for internal anchors
+    (function(){
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (ev) => {
+          const href = a.getAttribute('href');
+          if(href === '#') return;
+          ev.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
